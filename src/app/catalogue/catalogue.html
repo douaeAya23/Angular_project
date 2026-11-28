@@ -1,9 +1,15 @@
 <header>
   <h2>Catalogue</h2>
+
+  <p>Nombre d'articles : {{ panier.nombreArticles() }}</p>
+  <p>Prix total : {{ panier.totalPrix() }} DH</p>
 </header>
 
 <section>
   @for (p of produits(); track p.id) {
-    <app-product-card [produit]="p" (ajoute)="ajouter($event)"></app-product-card>
+    <app-product-card
+      [produit]="p"
+      (ajoute)="ajouter($event)">
+    </app-product-card>
   }
 </section>

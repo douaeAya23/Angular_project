@@ -1,5 +1,6 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { ProductCard } from '../product-card/product-card';
+import { PanierService } from '../panier-service';
 
 @Component({
   selector: 'app-catalogue',
@@ -8,6 +9,7 @@ import { ProductCard } from '../product-card/product-card';
   styleUrl: './catalogue.scss',
 })
 export class Catalogue {
+  panier = inject(PanierService);
   produits = signal<{ id: number; nom: string; prix: number }[]>([
     { id: 1, nom: 'Casque audio', prix: 249 },
 
@@ -19,6 +21,10 @@ export class Catalogue {
   ]);
 
   ajouter(produitId: number) {
-    this.produits.update((liste) => liste.filter((produit) => produit.id !== produitId));
+    const produit = this.produits().find((produit) => produit.id === produitId);
+
+    if (produit) {
+      this.panier.ajouter(produit);
+    }
   }
 }
