@@ -3,3 +3,7 @@
 <app-header></app-header>
 <app-task-list></app-task-list>
 <app-catalogue></app-catalogue>
+<app-form
+  [(name)]="userName"
+  (formSubmitted)="handleFormSubmit($event)"
+/>

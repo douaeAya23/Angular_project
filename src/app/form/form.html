@@ -1,0 +1,23 @@
+<form (ngSubmit)="onSubmit()">
+  <input
+    type="email"
+    name="email"
+    [ngModel]="email()"
+    (ngModelChange)="email.set($event)"
+    placeholder="Email"
+  />
+
+  <input
+    type="text"
+    name="name"
+    [ngModel]="name()"
+    (ngModelChange)="name.set($event)"
+    placeholder="Nom"
+  />
+
+</form>
+
+<div>
+  <p>Email (signal) : {{ email() }}</p>
+  <p>Nom (model) : {{ name() }}</p>
+</div>
